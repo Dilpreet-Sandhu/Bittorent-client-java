@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import com.Helper.Helper;
+import com.Helper.GlobalHelper;
 
 public class PeerData {
 
@@ -39,9 +39,9 @@ public class PeerData {
                     byte[] dIp = (byte[]) pMap.get("ip");
                     long dPort = (long) pMap.get("port");
 
-                    Helper.nullCheck(dPeerId,"peer id in tracker resposne");
-                    Helper.nullCheck(dIp,"ip address in tracker resposne");
-                    Helper.nullCheck(dPort,"port in tracker response");
+                    GlobalHelper.nullCheck(dPeerId,"peer id in tracker resposne");
+                    GlobalHelper.nullCheck(dIp,"ip address in tracker resposne");
+                    GlobalHelper.nullCheck(dPort,"port in tracker response");
 
                     res.add(new PeerData(dPeerId, dIp, dPort));
 

@@ -17,7 +17,7 @@ public class PeerState {
     public void setPeerChoking(boolean v) {
         peerChoking = v;
     }
-    public void peerInterested(boolean v) {
+    public void setPeerInterested(boolean v) {
         peerInterested = v;
     }
     public boolean getAmChoking() {

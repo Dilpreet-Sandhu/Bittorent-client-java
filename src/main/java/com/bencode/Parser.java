@@ -3,7 +3,7 @@ package com.bencode;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 
-import com.bittorrent.Bittorrent;
+import com.bittorrent.TorrentSession;
 public class Parser {
 
     private static long parseInteger(byte[] input,int[] i) throws IllegalArgumentException {
@@ -63,7 +63,7 @@ public class Parser {
 
     }
 
-    public static Object parse(byte[] input,int[] i) throws IllegalArgumentException {
+    public static Object parse(byte[] input,int[] i,TorrentSession s) throws IllegalArgumentException {
 
         byte c = input[i[0]];
 
@@ -85,7 +85,7 @@ public class Parser {
             i[0]++;
             while (i[0] < input.length && input[i[0]] != 'e') {
 
-                l.add(parse(input,i));
+                l.add(parse(input,i,s));
 
             }
 
@@ -105,12 +105,12 @@ public class Parser {
 
                 String key = new String(parseString(input,i),StandardCharsets.UTF_8); 
                 int start = i[0];                
-                Object val = parse(input,i);
+                Object val = parse(input,i,s);
                 
-                if (key.equals("info")) {
+                if (key.equals("info") && s != null) {
                     int end = i[0];
                     byte[] bytes = Arrays.copyOfRange(input,start,end);
-                    Bittorrent.setRawInfoBytes(bytes);
+                    s.setRawInfoBytes(bytes);
                 }
 
                 map.put(key,val);

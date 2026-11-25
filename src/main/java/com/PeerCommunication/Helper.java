@@ -64,4 +64,15 @@ public class Helper {
         return rPeerId;
 
    }
+     public static boolean checkIfPieceExists(
+        byte[] bitField,
+        int index
+   ) {
+
+        int byteIndex = index / 8;
+        int bitIndex = index % 8;
+
+        return (bitField[byteIndex] & (1 << (7 - bitIndex))) != 0;
+
+   }
 }

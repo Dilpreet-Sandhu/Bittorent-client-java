@@ -2,7 +2,7 @@ package com.metadata;
 import java.util.List;
 import java.util.Map;
 
-import com.Helper.Helper;
+import com.Helper.GlobalHelper;
 
 public class Info {
 
@@ -53,9 +53,9 @@ public class Info {
             long pieceLength = (long) info.get("piece length");
             byte[] pieces = (byte[]) info.get("pieces");
 
-            Helper.nullCheck(dName,"name of file");
-            Helper.nullCheck(pieceLength,"piece length");
-            Helper.nullCheck(pieces,"pieces");
+            GlobalHelper.nullCheck(dName,"name of file");
+            GlobalHelper.nullCheck(pieceLength,"piece length");
+            GlobalHelper.nullCheck(pieces,"pieces");
 
             if (pieces.length % 20 != 0) {
                 throw new Exception("pieces length should be a multiple of 20");

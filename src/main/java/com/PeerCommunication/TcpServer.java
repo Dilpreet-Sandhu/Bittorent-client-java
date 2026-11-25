@@ -1,40 +1,42 @@
 package com.PeerCommunication;
 
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.nio.charset.StandardCharsets;
+
 
 public class TcpServer {
 
+
     public static void setUpSocketServer(
         byte[] infoHash,
+        byte[] peerId,
         int port
     ) throws IOException {
-
+        int readTimeoutMs = 10000;
         try (
             ServerSocket sc = new ServerSocket(port);
-            Socket socket = sc.accept();
-            DataInputStream in = new DataInputStream(socket.getInputStream());
-            DataOutputStream out = new DataOutputStream(socket.getOutputStream());            
         ) {
-           
-            byte[] rPeerId = Helper.receiveHandshake(
-                in,
-                infoHash
-            );
+            
+           while (true) {
 
-            Helper.sendHandShake(
-                out, 
-                infoHash, 
-                infoHash
-            );
+                Socket socket = sc.accept();
+                socket.setSoTimeout(readTimeoutMs);
+                Thread.startVirtualThread(() -> {
+                    try (
+                        CommunicationHandler handler = new CommunicationHandler(socket, peerId,infoHash)
+                    ) {
 
-            System.out.println("connected to " + new String(rPeerId,StandardCharsets.US_ASCII));
-            TcpClient.listenForMessages(in,out);
+                        if (handler.initiateServerCommuncation()) {
+                            handler.listenForMessages();
+                        };
+                        
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                });
 
+           } 
 
         } catch (Exception e) {
             System.out.println("error while setting up server socket " + e.toString());

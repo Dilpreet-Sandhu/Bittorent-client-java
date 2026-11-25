@@ -3,7 +3,7 @@ package com.tracker;
 import java.util.List;
 import java.util.Map;
 
-import com.Helper.Helper;
+import com.Helper.GlobalHelper;
 
 public class TrackerResponse {
 
@@ -46,8 +46,8 @@ public class TrackerResponse {
             byte[] trackerId = (byte[]) t.get("tracker id");
             Object dPeers = t.get("peers");
 
-            Helper.nullCheck(dInterval, "interval in tracker response");
-            Helper.nullCheck(dPeers,"peers in tracker response");
+            GlobalHelper.nullCheck(dInterval, "interval in tracker response");
+            GlobalHelper.nullCheck(dPeers,"peers in tracker response");
 
             List<PeerData> lPeers = PeerData.getPeers(dPeers);
 
