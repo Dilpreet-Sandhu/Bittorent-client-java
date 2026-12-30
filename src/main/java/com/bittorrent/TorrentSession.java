@@ -9,17 +9,19 @@ import java.util.concurrent.ThreadLocalRandom;
 import com.bencode.Parser;
 import com.metadata.TorrentMetaData;
 import com.tracker.TrackerHandler;
+import com.CentralAuthority.TransferCoordinator;
 import com.Piece.ActivePieceDownload;
 import com.Piece.PieceInfo;
 public class TorrentSession {
 
-     byte[] rawInfoBytes;
-     byte[] peerId = new byte[20];
-     byte[] infoHash;
-     TorrentMetaData metaData;
-     byte[] bitField;
-     List<PieceInfo> pieceList;
-     ConcurrentHashMap<Integer,ActivePieceDownload> activePieces;
+     private byte[] rawInfoBytes;
+     private byte[] peerId = new byte[20];
+     private byte[] infoHash;
+     private TorrentMetaData metaData;
+     private byte[] bitField;
+     private List<PieceInfo> pieceList;
+     private ConcurrentHashMap<Integer,ActivePieceDownload> activePieces = new ConcurrentHashMap<>();
+     private TransferCoordinator coordinator = new TransferCoordinator();
 
     TorrentSession(
         byte[] input
@@ -57,6 +59,9 @@ public class TorrentSession {
     
 
     }
+
+
+    //getters and setters
     public void setRawInfoBytes(byte[] input) {
         rawInfoBytes = input;
     }
@@ -74,5 +79,11 @@ public class TorrentSession {
     }
     public List<PieceInfo> getPieceList() {
         return pieceList;
+    }
+    public ConcurrentHashMap<Integer,ActivePieceDownload> getActivePiecesMap() {
+        return activePieces;
+    }
+    public TransferCoordinator getTransferCoordinator() {
+        return coordinator;
     }
 }

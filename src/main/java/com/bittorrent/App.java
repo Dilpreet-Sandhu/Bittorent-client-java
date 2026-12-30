@@ -1,19 +1,13 @@
 package com.bittorrent;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.InvalidPathException;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Random;
 import java.util.Scanner;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.PeerCommunication.TcpClient;
 import com.PeerCommunication.TcpServer;
-import com.bencode.Parser;
-import com.metadata.TorrentMetaData;
 
 
 public class App {

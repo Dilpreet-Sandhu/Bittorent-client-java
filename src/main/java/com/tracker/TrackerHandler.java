@@ -1,6 +1,5 @@
 package com.tracker;
 
-import java.beans.Beans;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -9,7 +8,11 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
 
+import com.Helper.GlobalHelper;
+import com.PeerCommunication.TcpClient;
 import com.bencode.Parser;
+import com.bittorrent.App;
+import com.config.Constants;
 
 public class TrackerHandler {
 
@@ -76,7 +79,14 @@ public class TrackerHandler {
 
         for (PeerData p : response.getPeers()) {
 
-            System.out.println(new String(p.getIp(),StandardCharsets.UTF_8) + "," + p.getPort());
+            if (App.sessions.get(GlobalHelper.convertToHexString(infoHash)).getTransferCoordinator().getPeersManager().getSize() >= Constants.MAX_CONNECTIONS) continue;
+
+            TcpClient.connectAndHandShake(
+                new String(p.getIp()),
+                (int) p.getPort(),
+                peerId,
+                infoHash
+            );
 
         }
 

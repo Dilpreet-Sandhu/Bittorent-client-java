@@ -59,6 +59,8 @@ public class Helper {
 
         byte[] rPeerId = new byte[20];
 
+        
+
         in.readFully(rPeerId);
 
         return rPeerId;

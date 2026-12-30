@@ -3,7 +3,8 @@ package com.PeerCommunication;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.Socket;
-import java.util.HexFormat;
+
+import com.Helper.GlobalHelper;
 
 public class TcpClient {
 
@@ -29,6 +30,7 @@ public class TcpClient {
                     ) {
     
                         if (handler.initiateClientCommunication()) {
+                            handler.getTorrentSession().getTransferCoordinator().getPeersManager().registerNewPeer(GlobalHelper.convertToHexString(handler.getOPeerId()), handler);
                             handler.listenForMessages();
                         }
                         

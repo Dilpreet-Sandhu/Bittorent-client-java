@@ -1,12 +1,12 @@
 package com.PeerCommunication;
 
-public class PeerState { 
+public class State { 
     private boolean amChoking = true;
     private boolean amInterested = false;
     private boolean peerChoking = true;
     private boolean peerInterested = false;
 
-    PeerState() {}
+    State() {}
 
     public void setAmChoking(boolean v) {
         amChoking = v;
